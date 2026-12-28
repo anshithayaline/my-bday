@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+</head>
+
+
+<body class="bg-light d-flex justify-content-center align-items-center vh-100">
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+
+               
+                <div class="card shadow border-success text-center">
+
+                   
+                    <div class="card-header bg-success text-white py-3">
+                        <h5 id="greeting" class="mb-0">Hello!</h5>
+                    </div>
+
+                   
+                    <div class="card-body p-4">
+                        <h2 class="card-title fw-bold mb-3">You're Invited to Anshitha's Birthday Party!</h2>
+
+                        <ul class="list-group list-group-flush mb-3 text-start">
+                            <li class="list-group-item">
+                                <strong>Date:</strong> December 31, 2026 at 7:00 PM
+                            </li>
+                            <li class="list-group-item">
+                                <strong>Location:</strong> <span id="location" class="fw-bold text-muted">Click button
+                                    to reveal 🔒</span>
+                            </li>
+                            <li class="list-group-item">
+                                <strong>Theme:</strong> <span id="theme" class="fw-bold text-muted">Click button to
+                                    reveal 🔒</span>
+                            </li>
+                        </ul>
+
+                       
+                        <div class="d-grid gap-2 mb-4">
+                            <button id="revealBtn" class="btn btn-outline-success fw-bold" onclick="revealDetails()">
+                                Reveal Missing Details 🎁
+                            </button>
+                            <button id="rsvpBtn" class="btn btn-success fw-bold" onclick="confirmRSVP()">
+                                I'm Coming! 🎉
+                            </button>
+                        </div>
+
+                        
+                        <p id="rsvp-message" class="fw-bold text-success mb-3"></p>
+
+                        
+                        <p id="days-left" class="fs-5 text-secondary mb-2"></p>
+
+                        <div id="countdown" class="alert alert-success fs-4 fw-bold mb-0" role="alert">
+                            Loading countdown...
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+       
+        function revealDetails() {
+            var partyLocation = "123 Celebration Ave, Rooftop Lounge";
+            var partyTheme = "Retro 80s Neon";
+
+            var locationEl = document.getElementById("location");
+            var themeEl = document.getElementById("theme");
+
+            locationEl.textContent = partyLocation;
+            locationEl.className = "fw-bold text-success";
+
+            themeEl.textContent = partyTheme;
+            themeEl.className = "fw-bold text-success";
+
+           
+            var btn = document.getElementById("revealBtn");
+            btn.textContent = "Details Unlocked! ✅";
+            btn.disabled = true;
+        }
+
+      
+        function confirmRSVP() {
+            document.getElementById("rsvp-message").textContent = "Awesome! Your spot is saved. See you there! 🥳";
+            var rsvpBtn = document.getElementById("rsvpBtn");
+            rsvpBtn.textContent = "RSVP Confirmed ✅";
+            rsvpBtn.className = "btn btn-secondary fw-bold";
+            rsvpBtn.disabled = true;
+        }
+
+       
+        var now = new Date();
+        var currentHour = now.getHours();
+        var greetingText = "";
+
+        if (currentHour < 12) {
+            greetingText = "Good morning! ☀️";
+        } else if (currentHour < 18) {
+            greetingText = "Good afternoon! 👋";
+        } else {
+            greetingText = "Good evening! 🌙";
+        }
+        document.getElementById("greeting").textContent = greetingText;
+
+       
+        var partyDate = new Date("December 31, 2026 19:00:00").getTime();
+
+        function updateCountdown() {
+            var currentTime = new Date().getTime();
+            var timeRemaining = partyDate - currentTime;
+
+            if (timeRemaining <= 0) {
+                document.getElementById("days-left").textContent = "The party is happening now!";
+                document.getElementById("countdown").textContent = "🎉 Happy Birthday! 🎉";
+                clearInterval(timer);
+                return;
+            }
+
+           
+            var totalSeconds = Math.floor(timeRemaining / 1000);
+            var totalMinutes = Math.floor(totalSeconds / 60);
+            var totalHours = Math.floor(totalMinutes / 60);
+
+            var days = Math.floor(totalHours / 24);
+            var hours = totalHours % 24;
+            var minutes = totalMinutes % 60;
+            var seconds = totalSeconds % 60;
+
+         
+            document.getElementById("days-left").textContent = "Only " + days + " days left until the celebration!";
+
+           
+            document.getElementById("countdown").textContent =
+                days + "d " + hours + "h " + minutes + "m " + seconds + "s";
+        }
+
+        updateCountdown();
+        var timer = setInterval(updateCountdown, 1000);
+    </script>
+
+
+
+
+
+
+
+
+<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
+    crossorigin="anonymous"></script>
+</body>
+
+</html>
